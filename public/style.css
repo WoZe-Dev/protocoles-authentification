@@ -1,0 +1,141 @@
+/* Thème "Batcave" — plein écran immersif (Gotham la nuit) + carte en verre dépoli. */
+
+:root {
+  --text: #eef1f6;
+  --muted: #aeb6c2;
+  --accent: #e6b23a;
+  --accent-2: #cf9d2c;
+}
+
+/* Ciel de nuit + lune (dégradés) ; la skyline est ajoutée par body::after */
+body {
+  min-height: 100vh;
+  margin: 0;
+  color: var(--text);
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  background:
+    radial-gradient(circle at 82% 14%, #eef2fa 0 44px, rgba(238, 242, 250, 0) 46px),          /* la lune */
+    radial-gradient(360px 360px at 82% 14%, rgba(233, 238, 247, 0.15), transparent 60%),        /* halo de la lune */
+    linear-gradient(180deg, #0a1226 0%, #0b1220 45%, #080b14 100%);                             /* ciel */
+  background-attachment: fixed;
+}
+
+/* Skyline de Gotham fixée en bas de l'écran */
+body::after {
+  content: "";
+  position: fixed;
+  left: 0; right: 0; bottom: 0;
+  height: 42vh;
+  background: url('/skyline.svg') no-repeat center bottom;
+  background-size: cover;
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* Zone centrale : place la carte au milieu, au-dessus de la skyline */
+.stage {
+  position: relative;
+  z-index: 1;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem 1.25rem;
+}
+
+/* Carte "verre dépoli" (translucide + flou) */
+.glass {
+  width: 100%;
+  max-width: 25rem;
+  background: rgba(17, 22, 33, 0.55);
+  backdrop-filter: blur(14px) saturate(120%);
+  -webkit-backdrop-filter: blur(14px) saturate(120%);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 18px;
+  box-shadow: 0 30px 70px rgba(0, 0, 0, 0.55);
+  padding: 2rem;
+}
+.glass-wide { max-width: 55rem; }
+
+/* En-tête de marque */
+.brand { text-align: center; margin-bottom: 1.5rem; }
+.brand .bat { font-size: 2.2rem; filter: drop-shadow(0 0 10px rgba(230, 178, 58, 0.4)); }
+.brand h1 { font-size: 1.5rem; letter-spacing: 3px; margin: 0.25rem 0 0; font-weight: 600; }
+
+/* Champs de formulaire translucides */
+.form-control {
+  background: rgba(255, 255, 255, 0.06) !important;
+  border: 1px solid rgba(255, 255, 255, 0.18) !important;
+  color: var(--text) !important;
+  border-radius: 10px !important;
+}
+.form-control::placeholder { color: #8b93a1; }
+.form-control:focus {
+  border-color: var(--accent) !important;
+  box-shadow: 0 0 0 0.2rem rgba(230, 178, 58, 0.2) !important;
+  background: rgba(255, 255, 255, 0.09) !important;
+  color: var(--text) !important;
+}
+.form-label { color: var(--muted); font-weight: 500; }
+.form-text { color: #8b93a1 !important; }
+
+/* Boutons */
+.btn-bat {
+  background: var(--accent);
+  border: none;
+  color: #201700;
+  font-weight: 600;
+  border-radius: 10px;
+  padding: 0.55rem 1rem;
+}
+.btn-bat:hover { background: var(--accent-2); color: #201700; }
+
+.btn-ghost {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  color: var(--text);
+  border-radius: 10px;
+}
+.btn-ghost:hover { background: rgba(255, 255, 255, 0.1); color: var(--text); }
+
+/* Boutons OAuth translucides */
+.oauth-grid { display: grid; gap: 0.5rem; }
+.btn-oauth {
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  background: rgba(255, 255, 255, 0.05);
+  color: var(--text);
+  border-radius: 10px;
+  padding: 0.55rem 1rem;
+  font-weight: 500;
+  text-align: center;
+}
+.btn-oauth:hover { background: rgba(255, 255, 255, 0.1); color: var(--text); }
+
+/* Séparateur "ou se connecter avec" */
+.sep {
+  display: flex; align-items: center; gap: 0.75rem;
+  color: var(--muted); font-size: 0.85rem; margin: 1.25rem 0;
+}
+.sep::before, .sep::after { content: ""; flex: 1; height: 1px; background: rgba(255, 255, 255, 0.15); }
+
+/* Section "Activer la 2FA" repliable */
+.twofa-setup { margin-top: 1.25rem; }
+.twofa-setup summary { cursor: pointer; color: var(--accent); }
+
+.link-gold { color: var(--accent); text-decoration: none; }
+.link-gold:hover { text-decoration: underline; }
+.text-muted-bat { color: var(--muted) !important; }
+.register-link { text-align: center; margin: 1.25rem 0 0; }
+
+hr { border-color: rgba(255, 255, 255, 0.12); }
+
+/* Cartes de l'arsenal (Bat-Ordinateur) : mini-cartes en verre */
+.arsenal-card {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 12px;
+  padding: 1.1rem;
+  height: 100%;
+}
+.arsenal-card h5 { color: var(--accent); font-size: 1rem; }
+.arsenal-card p { color: #cdd4de; margin: 0; }

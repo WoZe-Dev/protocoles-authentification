@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 300" preserveAspectRatio="xMidYMax slice">
+  <!-- Rangée de buildings en arrière-plan (plus clairs) -->
+  <path fill="#0c1524" d="M0,300 L0,190 L60,190 L60,150 L120,150 L120,200 L200,200 L200,140 L250,140 L250,180 L330,180 L330,130 L400,130 L400,190 L500,190 L500,160 L580,160 L580,120 L650,120 L650,190 L760,190 L760,150 L840,150 L840,180 L940,180 L940,140 L1020,140 L1020,190 L1120,190 L1120,155 L1220,155 L1220,190 L1320,190 L1320,165 L1440,165 L1440,300 Z"/>
+  <!-- Rangée de buildings au premier plan (plus sombres) -->
+  <path fill="#05070e" d="M0,300 L0,220 L80,220 L80,175 L150,175 L150,240 L230,240 L230,195 L290,195 L290,160 L340,160 L340,225 L430,225 L430,185 L520,185 L520,235 L610,235 L610,170 L680,170 L680,225 L780,225 L780,195 L880,195 L880,240 L980,240 L980,180 L1070,180 L1070,225 L1180,225 L1180,190 L1280,190 L1280,235 L1380,235 L1380,205 L1440,205 L1440,300 Z"/>
+  <!-- Quelques fenêtres allumées -->
+  <g fill="#e6b23a" opacity="0.85">
+    <rect x="95" y="195" width="6" height="9"/>
+    <rect x="300" y="180" width="6" height="9"/>
+    <rect x="315" y="200" width="6" height="9"/>
+    <rect x="640" y="190" width="6" height="9"/>
+    <rect x="1000" y="200" width="6" height="9"/>
+    <rect x="1200" y="210" width="6" height="9"/>
+  </g>
+</svg>
